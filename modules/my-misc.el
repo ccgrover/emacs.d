@@ -87,6 +87,10 @@
 
 (use-package exec-path-from-shell
   :config
+  ;; so magit can pick up SSH agent information
+  (dolist (var '("SSH_AUTH_SOCK"
+                 "SSH_AGENT_PID"))
+    (add-to-list 'exec-path-from-shell-variables var))
   (when (memq window-system '(mac ns x))
     (exec-path-from-shell-initialize)))
 
