@@ -91,7 +91,7 @@
   (dolist (var '("SSH_AUTH_SOCK"
                  "SSH_AGENT_PID"))
     (add-to-list 'exec-path-from-shell-variables var))
-  (when (memq window-system '(mac ns x))
+  (when (memq window-system '(mac ns x pgtk))
     (exec-path-from-shell-initialize)))
 
 ;; managing chezmoi dotfiles
